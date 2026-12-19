@@ -1,4 +1,4 @@
-# Juletræning 2026 · Rasmus Henriksen
+# Mors-Thy · Juletræning 2026 · Rasmus Henriksen
 
 Statisk side (GitHub Pages) med juleprogrammerne 19. december – 3. januar.
 

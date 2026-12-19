@@ -72,6 +72,7 @@ main, .topbar, .footer { position: relative; z-index: 1; }
   box-shadow: 0 6px 20px -6px rgba(255, 77, 94, 0.7);
 }
 .brand-text { font-weight: 800; letter-spacing: 0.02em; }
+.brand-sub { color: var(--muted); font-weight: 600; }
 .topnav { display: flex; gap: 4px; margin-left: auto; }
 .topnav a {
   text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.9rem;

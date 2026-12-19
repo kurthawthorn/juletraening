@@ -193,7 +193,7 @@
       <div class="mp-head">
         <div>
           <p class="kicker">Dit program</p>
-          <h3>Juleprogram · ${esc(pos.name)}</h3>
+          <h3>${esc(C.club ? C.club + " · " : "")}${esc(pos.name)}</h3>
           <p class="muted">Tryk på en dag eller et pas for at se øvelserne, videoerne og logge dine sæt.</p>
         </div>
         ${pos.url ? `<a class="btn btn-ghost btn-small" href="${esc(pos.url)}" target="_blank" rel="noopener">Originalt regneark ↗</a>` : ""}
@@ -944,7 +944,7 @@
 
   /* ── Del / kontakt / nulstil ──────────────────────── */
   $("#shareBtn").addEventListener("click", async () => {
-    const data = { title: "Juletræning 2026", text: "Juleprogrammerne fra Rasmus — 19. december til 3. januar", url: location.origin + location.pathname };
+    const data = { title: `${C.club ? C.club + " · " : ""}Juletræning 2026`, text: "Juleprogrammerne fra Rasmus — 19. december til 3. januar", url: location.origin + location.pathname };
     try {
       if (navigator.share) await navigator.share(data);
       else { await navigator.clipboard.writeText(data.url); toast("Link kopieret"); }

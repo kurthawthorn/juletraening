@@ -6,6 +6,8 @@
  * ─────────────────────────────────────────────────────────────
  */
 window.RH = {
+  club: "Mors-Thy",
+
   coach: {
     name: "Rasmus Henriksen",
     // Fx "mailto:rasmus@eksempel.dk" eller et Messenger-link. Tom = skjult knap.

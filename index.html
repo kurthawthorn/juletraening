@@ -56,7 +56,7 @@
         </div>
         <dl class="hero-stats">
           <div><dt>16</dt><dd>dage</dd></div>
-          <div><dt>6</dt><dd>programmer</dd></div>
+          <div><dt id="statTrain">8</dt><dd>træningspas</dd></div>
           <div><dt id="statRest">6</dt><dd>fridage</dd></div>
           <div><dt>4</dt><dd>positioner</dd></div>
         </dl>
@@ -72,7 +72,7 @@
       <div class="section-head reveal">
         <p class="kicker">01 · Mit program</p>
         <h2>Vælg din position</h2>
-        <p class="sub">Hver position har sit eget program med en træningsoversigt over dagene øverst og videoer til øvelserne. Siden husker dit valg.</p>
+        <p class="sub">Hver position har sit eget program. Vælg din, så får du dagens pas, alle øvelser med video, sæt, reps, tempo og pauser — lige her på siden. Siden husker dit valg.</p>
       </div>
       <div class="positions reveal" id="positions" role="radiogroup" aria-label="Position"></div>
       <div class="my-program reveal" id="myProgram" hidden></div>
@@ -83,7 +83,7 @@
       <div class="section-head reveal">
         <p class="kicker">02 · Kalender</p>
         <h2>Din juleferie, dag for dag</h2>
-        <p class="sub">Tryk på en dag for at logge, hvad du har trænet. Skal du på ferie, kan du flytte dine sammenhængende fridage, så de passer.</p>
+        <p class="sub">Tryk på en dag for at åbne dagens pas og krydse dine sæt af. Skal du på ferie, kan du flytte dine sammenhængende fridage — så rykker programmet med.</p>
       </div>
 
       <div class="cal-wrap reveal">
@@ -132,7 +132,7 @@
       <div class="section-head reveal">
         <p class="kicker">03 · Programmerne</p>
         <h2>Seks programmer — ét mål</h2>
-        <p class="sub">Programmerne er inddelt i tre styrkepas, to konditionspas og ét restitutionspas. Tryk på et kort for at læse, hvad det træner, og hvad du skal være skarp på.</p>
+        <p class="sub">Tre styrkepas, to konditionspas og ét restitutionspas. Tryk på et kort for at læse, hvad det træner, og hvad du skal være skarp på — og hop direkte til øvelserne i dit program.</p>
       </div>
       <div class="sessions" id="sessions"></div>
     </section>
@@ -187,7 +187,7 @@
           <header>
             <p class="kicker">Tempo</p>
             <h3>Sådan læses et tempo</h3>
-            <p class="muted">Står der fx <b>3-1-1-0</b> ved en øvelse, betyder tallene sekunder i hver fase. <b>X</b> betyder eksplosivt.</p>
+            <p class="muted">I programmet står fx <b>4 sek ned / 1 sek op</b>. Prøv det her — tallene er sekunder i hver fase, og <b>X</b> betyder eksplosivt.</p>
           </header>
           <div class="tempo-body">
             <div class="tempo-track" aria-hidden="true">
@@ -195,8 +195,8 @@
             </div>
             <div class="tempo-controls">
               <div class="tempo-inputs" id="tempoInputs">
-                <label><input inputmode="text" maxlength="1" value="3" aria-label="Excentrisk fase, sekunder"><span>Ned</span></label>
-                <label><input inputmode="text" maxlength="1" value="1" aria-label="Pause i bund, sekunder"><span>Bund</span></label>
+                <label><input inputmode="text" maxlength="1" value="4" aria-label="Ned, sekunder"><span>Ned</span></label>
+                <label><input inputmode="text" maxlength="1" value="0" aria-label="Pause i bund, sekunder"><span>Bund</span></label>
                 <label><input inputmode="text" maxlength="1" value="1" aria-label="Koncentrisk fase, sekunder"><span>Op</span></label>
                 <label><input inputmode="text" maxlength="1" value="0" aria-label="Pause i top, sekunder"><span>Top</span></label>
               </div>
@@ -249,7 +249,11 @@
             </div>
 
             <div class="interval-settings" id="intervalSettings" hidden>
-              <p class="label">Indtast tiderne fra dit program</p>
+              <p class="label">Fra dit program</p>
+              <div class="chips">
+                <button type="button" class="chip preset-iv" data-iv="180,120,4">VO₂max · 4 × 3 min</button>
+                <button type="button" class="chip preset-iv" data-iv="15,15,6">RHC-blok · 6 × 15/15 sek</button>
+              </div>
               <div class="num-grid">
                 <label><span>Arbejde</span><input type="number" id="ivWork" min="5" max="600" value="30" inputmode="numeric"><em>sek</em></label>
                 <label><span>Pause</span><input type="number" id="ivRest" min="0" max="600" value="30" inputmode="numeric"><em>sek</em></label>
@@ -340,9 +344,20 @@
     <div class="sheet-content" id="sheetContent"></div>
   </div>
 
+  <div class="rest-pill" id="restPill" hidden role="timer" aria-live="polite">
+    <div class="rp-bar"><i id="rpBar"></i></div>
+    <div class="rp-row">
+      <span class="rp-label" id="rpLabel">Pause</span>
+      <span class="rp-time" id="rpTime">0:00</span>
+      <button type="button" class="rp-btn" id="rpPlus" aria-label="Læg 15 sekunder til">+15</button>
+      <button type="button" class="rp-btn" id="rpStop" aria-label="Stop pausen">✕</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/config.js"></script>
+  <script src="assets/programs.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>

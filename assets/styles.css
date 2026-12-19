@@ -72,7 +72,14 @@ main, .topbar, .footer { position: relative; z-index: 1; }
   box-shadow: 0 6px 20px -6px rgba(255, 77, 94, 0.7);
 }
 .brand-text { font-weight: 800; letter-spacing: 0.02em; }
-.brand-sub { color: var(--muted); font-weight: 600; }
+.brand-logo { display: grid; place-items: center; height: 44px; padding: 3px 8px; border-radius: 12px; background: #fff; box-shadow: 0 6px 20px -8px rgba(0,0,0,.6); }
+.brand-logo img { height: 36px; width: auto; }
+.hero-logo { display: inline-block; padding: 14px 20px; border-radius: 22px; background: #fff; margin-bottom: 22px; box-shadow: 0 20px 50px -20px rgba(0,0,0,.7); }
+.hero-logo img { height: clamp(72px, 9vw, 110px); width: auto; }
+.foot-logo { display: inline-block; padding: 10px 14px; border-radius: 16px; background: #fff; margin-bottom: 6px; }
+.foot-logo img { height: 58px; width: auto; }
+.badge { white-space: nowrap; }
+@media (max-width: 760px) { .brand-logo { display: none; } .hero-logo { padding: 10px 14px; margin-bottom: 18px; } .hero-logo img { height: 64px; } }
 .topnav { display: flex; gap: 4px; margin-left: auto; }
 .topnav a {
   text-decoration: none; color: var(--muted); font-weight: 600; font-size: 0.9rem;

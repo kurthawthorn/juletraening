@@ -31,10 +31,10 @@ window.RH = {
   },
 
   positions: [
-    { id: "keeper", name: "Keepere", single: "keeper", url: "", spots: ["gk"] },
-    { id: "back", name: "Bagspillere", single: "bagspiller", url: "", spots: ["lb", "cb", "rb"] },
-    { id: "wing", name: "Fløje", single: "fløj", url: "", spots: ["lw", "rw"] },
-    { id: "pivot", name: "Strege", single: "streg", url: "", spots: ["pv"] },
+    { id: "keeper", name: "Keepere", single: "keeper", url: "https://docs.google.com/spreadsheets/d/1NpplKW0yD9q0MdpVTyLNoLlUeQa13O6m/edit?usp=sharing", spots: ["gk"] },
+    { id: "back", name: "Bagspillere", single: "bagspiller", url: "https://docs.google.com/spreadsheets/d/1CohNb19OwF0dvykhoyFwDzHwqXoP_PJU/edit?usp=sharing", spots: ["lb", "cb", "rb"] },
+    { id: "wing", name: "Fløje", single: "fløj", url: "https://docs.google.com/spreadsheets/d/1Om-630l6nQu6Ftf977AbfZX6D4I_8gUv/edit?usp=sharing", spots: ["lw", "rw"] },
+    { id: "pivot", name: "Strege", single: "streg", url: "https://docs.google.com/spreadsheets/d/1eQZ8eSCJAWTwl5XZLn5RvrFXLpZ0qKcG/edit?usp=sharing", spots: ["pv"] },
   ],
 
   sessions: [

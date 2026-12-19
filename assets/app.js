@@ -125,7 +125,7 @@
       </div>
       <div>
         ${programLink(p)}
-        <p class="link-note">Åbner i Google Docs</p>
+        <p class="link-note">Åbner i Google Sheets</p>
       </div>`;
   }
 

@@ -42,7 +42,7 @@ window.RH = {
   sessions: [
     {
       id: "sa", code: "Styrke A", name: "Excentrisk træning og hypertrofi",
-      kind: "styrke", color: "#ff5468",
+      kind: "styrke", color: "#f28a24",
       tags: ["Excentrisk", "Hypertrofi"],
       about: "Excentrisk arbejde er bremsefasen — når musklen forlænges under belastning, fx på vej ned i et squat. Et langsomt, kontrolleret tempo giver lang tid under spænding, hvilket driver muskelopbygningen og gør muskler og sener mere robuste til landinger, nedbremsninger og retningsskift.",
       tips: [
@@ -53,7 +53,7 @@ window.RH = {
     },
     {
       id: "sb", code: "Styrke B", name: "Hypertrofi og isometrisk træning",
-      kind: "styrke", color: "#ff9a3d",
+      kind: "styrke", color: "#ff5f2e",
       tags: ["Hypertrofi", "Isometrisk"],
       about: "Isometrisk træning er arbejde uden bevægelse: du holder en position under spænding. Det bygger styrke i netop den vinkel, styrker senerne og er skånsomt for leddene — en god partner til hypertrofiarbejdet.",
       tips: [
@@ -64,7 +64,7 @@ window.RH = {
     },
     {
       id: "sc", code: "Styrke C", name: "Hypertrofi og eksplosivitet",
-      kind: "styrke", color: "#ffd25a",
+      kind: "styrke", color: "#ffc46b",
       tags: ["Hypertrofi", "Eksplosivitet"],
       about: "Eksplosivitet er evnen til at udvikle kraft hurtigt — skud, afsæt og første skridt. Hver gentagelse udføres med maksimal intention i løftet, mens hypertrofiøvelserne bygger den muskelmasse, der skal levere kraften.",
       tips: [
@@ -75,7 +75,7 @@ window.RH = {
     },
     {
       id: "ka", code: "Kondition A", name: "VO2max — assault-bike-intervaller",
-      kind: "kondition", color: "#4cc9f0",
+      kind: "kondition", color: "#5b6cff",
       tags: ["VO2max", "Assault bike"],
       about: "VO2max er din maksimale iltoptagelse — størrelsen på motoren. Intervaller med høj puls på assault-biken presser hjerte og kredsløb og giver dig mere overskud sent i kampene.",
       tips: [
@@ -86,7 +86,7 @@ window.RH = {
     },
     {
       id: "kb", code: "Kondition B", name: "RHC — Repeated High-intensity Capacity",
-      kind: "kondition", color: "#8b7dff",
+      kind: "kondition", color: "#a9b2ff",
       tags: ["RHC", "Gentagne sprint"],
       about: "RHC er evnen til at gentage højintense aktioner med kort restitution — sprint, duel, retningsskift og så igen. Præcis det, en håndboldkamp kræver af dig.",
       tips: [
@@ -97,7 +97,7 @@ window.RH = {
     },
     {
       id: "ar", code: "Restitution", name: "Aktiv restitution og skadesforebyggende træning",
-      kind: "restitution", color: "#4ee6a6",
+      kind: "restitution", color: "#5cc8ff",
       tags: ["Restitution", "Forebyggelse"],
       about: "Let bevægelse øger blodgennemstrømningen og hjælper kroppen med at komme sig, mens de skadesforebyggende øvelser holder knæ, ankler, skuldre og baglår klar til belastningen. Det er en del af programmet — ikke en dag, man springer over.",
       tips: [

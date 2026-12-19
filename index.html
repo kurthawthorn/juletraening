@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Juletræning 2026 · Rasmus Henriksen</title>
+  <meta name="description" content="Juleprogrammer 19. december – 3. januar: styrke, kondition og restitution for keepere, bagspillere, fløje og strege.">
+  <meta name="theme-color" content="#070d1a">
+  <meta property="og:title" content="Juletræning 2026">
+  <meta property="og:description" content="Dine træningsprogrammer til juleferien — 19. december til 3. januar.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Til toppen">
+      <span class="brand-mark">RH</span>
+      <span class="brand-text">Træning</span>
+    </a>
+    <nav class="topnav" aria-label="Sektioner">
+      <a href="#mit-program">Mit program</a>
+      <a href="#kalender">Kalender</a>
+      <a href="#programmer">Programmerne</a>
+      <a href="#fokus">Fokus</a>
+      <a href="#timer">Timer</a>
+      <a href="#restitution">Restitution</a>
+    </nav>
+    <button class="icon-btn" id="shareBtn" type="button" aria-label="Del siden">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="dot"></span> Juleprogrammer · 19. dec – 3. jan</p>
+        <h1 class="hero-title">
+          <span class="line">Jule</span><span class="line outline">træning</span>
+        </h1>
+        <p class="hero-lead">Seks programmer, fire positioner og fokus på <strong>hypertrofi</strong>. Mindre belastning, mere volumen — og <strong>kvalitet og tempo</strong> i hver eneste gentagelse.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#mit-program">Find mit program
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#kalender">Se kalenderen</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>16</dt><dd>dage</dd></div>
+          <div><dt>6</dt><dd>programmer</dd></div>
+          <div><dt id="statRest">6</dt><dd>fridage</dd></div>
+          <div><dt>4</dt><dd>positioner</dd></div>
+        </dl>
+      </div>
+
+      <aside class="today-card reveal" id="todayCard" aria-live="polite">
+        <!-- udfyldes af app.js -->
+      </aside>
+    </section>
+
+    <!-- MIT PROGRAM -->
+    <section class="section" id="mit-program">
+      <div class="section-head reveal">
+        <p class="kicker">01 · Mit program</p>
+        <h2>Vælg din position</h2>
+        <p class="sub">Hver position har sit eget program med en træningsoversigt over dagene øverst og videoer til øvelserne. Siden husker dit valg.</p>
+      </div>
+      <div class="positions reveal" id="positions" role="radiogroup" aria-label="Position"></div>
+      <div class="my-program reveal" id="myProgram" hidden></div>
+    </section>
+
+    <!-- KALENDER -->
+    <section class="section" id="kalender">
+      <div class="section-head reveal">
+        <p class="kicker">02 · Kalender</p>
+        <h2>Din juleferie, dag for dag</h2>
+        <p class="sub">Tryk på en dag for at logge, hvad du har trænet. Skal du på ferie, kan du flytte dine sammenhængende fridage, så de passer.</p>
+      </div>
+
+      <div class="cal-wrap reveal">
+        <div class="cal-card">
+          <div class="cal-toolbar">
+            <div class="legend">
+              <span><i class="lg lg-rest"></i>Fridag</span>
+              <span><i class="lg lg-train"></i>Træning</span>
+              <span><i class="lg lg-done"></i>Gennemført</span>
+            </div>
+            <button class="btn btn-small btn-ghost" id="editRestBtn" type="button">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+              Flyt fridage
+            </button>
+          </div>
+
+          <div class="rest-editor" id="restEditor" hidden>
+            <p><strong>Tryk på den dag, dine fridage skal starte.</strong> Rasmus' krav: 4–5 sammenhængende dage helt uden træning.</p>
+            <div class="rest-editor-row">
+              <div class="seg" role="radiogroup" aria-label="Antal fridage" id="restLen"></div>
+              <button class="btn btn-small btn-ghost" id="restReset" type="button">Rasmus' plan</button>
+              <button class="btn btn-small btn-primary" id="restDone" type="button">Færdig</button>
+            </div>
+          </div>
+
+          <div class="cal-grid" id="calGrid" aria-label="Kalender 19. december – 3. januar"></div>
+        </div>
+
+        <aside class="progress-card">
+          <h3>Mit forløb</h3>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-bg" cx="60" cy="60" r="52"/>
+              <circle class="ring-fg" id="progRing" cx="60" cy="60" r="52"/>
+            </svg>
+            <div class="ring-label"><strong id="progDone">0</strong><span id="progTotal">af 10 dage</span></div>
+          </div>
+          <ul class="type-bars" id="typeBars"></ul>
+          <p class="muted small" id="progNote">Logningen gemmes kun på denne enhed.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROGRAMMERNE -->
+    <section class="section" id="programmer">
+      <div class="section-head reveal">
+        <p class="kicker">03 · Programmerne</p>
+        <h2>Seks programmer — ét mål</h2>
+        <p class="sub">Programmerne er inddelt i tre styrkepas, to konditionspas og ét restitutionspas. Tryk på et kort for at læse, hvad det træner, og hvad du skal være skarp på.</p>
+      </div>
+      <div class="sessions" id="sessions"></div>
+    </section>
+
+    <!-- FOKUS -->
+    <section class="section" id="fokus">
+      <div class="section-head reveal">
+        <p class="kicker">04 · Fokus</p>
+        <h2>Kvalitet før kilo</h2>
+        <p class="sub">I juleperioden er der særligt fokus på hypertrofi — opbygning af muskelmasse. Overhold de angivne sæt, gentagelser, pauser og RIR.</p>
+      </div>
+
+      <div class="principles reveal">
+        <div class="principle">
+          <span class="arrow down">↓</span>
+          <h3>Belastning</h3>
+          <p>Vi reducerer generelt vægten.</p>
+        </div>
+        <div class="principle">
+          <span class="arrow up">↑</span>
+          <h3>Volumen</h3>
+          <p>Flere sæt og gentagelser i alt.</p>
+        </div>
+        <div class="principle">
+          <span class="arrow up">↑</span>
+          <h3>Excentrisk</h3>
+          <p>Større fokus på bremsefasen.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <!-- RIR -->
+        <article class="tool-card reveal" id="rirCard">
+          <header>
+            <p class="kicker">RIR</p>
+            <h3>Reps in reserve</h3>
+            <p class="muted">Hvor mange gentagelser du har tilbage i tanken, når sættet stopper.</p>
+          </header>
+          <div class="rir-reps" id="rirReps" aria-hidden="true"></div>
+          <label class="rir-slider">
+            <span class="sr-only">Vælg RIR</span>
+            <input type="range" id="rirInput" min="0" max="5" step="1" value="2">
+          </label>
+          <div class="rir-out">
+            <strong id="rirValue">RIR 2</strong>
+            <p id="rirText"></p>
+          </div>
+        </article>
+
+        <!-- TEMPO -->
+        <article class="tool-card reveal" id="tempoCard">
+          <header>
+            <p class="kicker">Tempo</p>
+            <h3>Sådan læses et tempo</h3>
+            <p class="muted">Står der fx <b>3-1-1-0</b> ved en øvelse, betyder tallene sekunder i hver fase. <b>X</b> betyder eksplosivt.</p>
+          </header>
+          <div class="tempo-body">
+            <div class="tempo-track" aria-hidden="true">
+              <div class="tempo-bar" id="tempoBar"><span></span></div>
+            </div>
+            <div class="tempo-controls">
+              <div class="tempo-inputs" id="tempoInputs">
+                <label><input inputmode="text" maxlength="1" value="3" aria-label="Excentrisk fase, sekunder"><span>Ned</span></label>
+                <label><input inputmode="text" maxlength="1" value="1" aria-label="Pause i bund, sekunder"><span>Bund</span></label>
+                <label><input inputmode="text" maxlength="1" value="1" aria-label="Koncentrisk fase, sekunder"><span>Op</span></label>
+                <label><input inputmode="text" maxlength="1" value="0" aria-label="Pause i top, sekunder"><span>Top</span></label>
+              </div>
+              <div class="tempo-live">
+                <span class="tempo-phase" id="tempoPhase">Tryk afspil</span>
+                <span class="tempo-count" id="tempoCount">–</span>
+              </div>
+              <button class="btn btn-primary btn-small" id="tempoPlay" type="button">▶ Afspil 3 gentagelser</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TIMER -->
+    <section class="section" id="timer">
+      <div class="section-head reveal">
+        <p class="kicker">05 · Timer</p>
+        <h2>Pauser og intervaller</h2>
+        <p class="sub">Lad telefonen holde styr på tiden, så du kan holde styr på kvaliteten. Skærmen holdes tændt, mens uret kører, og du får et bip, når tiden er gået.</p>
+      </div>
+
+      <div class="timer-card reveal">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab active" data-mode="pause" aria-selected="true" type="button">Pause</button>
+          <button role="tab" class="tab" data-mode="interval" aria-selected="false" type="button">Interval</button>
+        </div>
+
+        <div class="timer-body">
+          <div class="timer-dial">
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+              <circle class="dial-bg" cx="110" cy="110" r="96"/>
+              <circle class="dial-fg" id="dialRing" cx="110" cy="110" r="96"/>
+            </svg>
+            <div class="dial-center">
+              <span class="dial-phase" id="dialPhase">Pause</span>
+              <span class="dial-time" id="dialTime">1:30</span>
+              <span class="dial-sub" id="dialSub">&nbsp;</span>
+            </div>
+          </div>
+
+          <div class="timer-settings">
+            <div class="pause-settings" id="pauseSettings">
+              <p class="label">Vælg pause</p>
+              <div class="chips" id="pausePresets"></div>
+              <div class="stepper">
+                <button type="button" class="btn btn-small btn-ghost" data-adj="-15">−15 s</button>
+                <button type="button" class="btn btn-small btn-ghost" data-adj="15">+15 s</button>
+              </div>
+            </div>
+
+            <div class="interval-settings" id="intervalSettings" hidden>
+              <p class="label">Indtast tiderne fra dit program</p>
+              <div class="num-grid">
+                <label><span>Arbejde</span><input type="number" id="ivWork" min="5" max="600" value="30" inputmode="numeric"><em>sek</em></label>
+                <label><span>Pause</span><input type="number" id="ivRest" min="0" max="600" value="30" inputmode="numeric"><em>sek</em></label>
+                <label><span>Runder</span><input type="number" id="ivRounds" min="1" max="50" value="8" inputmode="numeric"><em>stk</em></label>
+              </div>
+              <p class="muted small" id="ivSummary"></p>
+            </div>
+
+            <div class="timer-actions">
+              <button class="btn btn-primary btn-big" id="timerStart" type="button">Start</button>
+              <button class="btn btn-ghost btn-big" id="timerReset" type="button">Nulstil</button>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="soundToggle" checked>
+              <span class="toggle-ui"></span> Lyd og vibration
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESTITUTION -->
+    <section class="section" id="restitution">
+      <div class="section-head reveal">
+        <p class="kicker">06 · Restitution</p>
+        <h2>Det, der sker mellem pasene</h2>
+        <p class="sub">Musklerne bygges, når du hviler. Husk at prioritere søvn, kost og restitution henover ferien.</p>
+      </div>
+      <div class="recovery reveal">
+        <article>
+          <div class="rec-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </div>
+          <h3>Søvn</h3>
+          <p>Gå efter faste sengetider — også selvom det er ferie. Søvn er der, hvor kroppen reparerer og bygger.</p>
+        </article>
+        <article>
+          <div class="rec-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.4 0-8-3.6-8-8 0-3 2-5 4.5-5 1.4 0 2.4.6 3.5.6S14.1 8 15.5 8C18 8 20 10 20 13c0 4.4-3.6 8-8 8z"/><path d="M12 8c0-2.5 1.5-4.5 4-5"/></svg>
+          </div>
+          <h3>Kost</h3>
+          <p>Du træner for at bygge muskler — så spis nok. Protein fordelt over dagens måltider og rigeligt med energi.</p>
+        </article>
+        <article>
+          <div class="rec-icon">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+          </div>
+          <h3>Restitution</h3>
+          <p>Fridagene er en del af programmet. Hold dem helt fri, så du kommer tilbage frisk — fysisk og mentalt.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HILSEN -->
+    <section class="section greeting reveal">
+      <div class="greeting-card">
+        <svg class="greeting-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6.2 4.5 2.4 7.3L12 16.5 5.8 21l2.4-7.3L2 9.2h7.6z"/></svg>
+        <blockquote>
+          <p>Nyd ferien, få ladet batterierne op og selvfølgelig god træning derude!</p>
+          <p class="greeting-sub">Har I spørgsmål til programmerne eller de enkelte øvelser, er I selvfølgelig velkomne til at skrive til mig.</p>
+        </blockquote>
+        <p class="signature">Rigtig glædelig jul og godt nytår<br><span id="coachName">Rasmus Henriksen</span></p>
+        <a class="btn btn-ghost" id="contactBtn" hidden target="_blank" rel="noopener">Skriv til Rasmus</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Juletræning 2026 · <span id="footCoach">Rasmus Henriksen</span></p>
+    <button class="linklike" id="resetAll" type="button">Nulstil mine data på denne enhed</button>
+  </footer>
+
+  <!-- Mobil bundmenu -->
+  <nav class="tabbar" aria-label="Genveje">
+    <a href="#mit-program"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg><span>Program</span></a>
+    <a href="#kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Kalender</span></a>
+    <a href="#programmer"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg><span>Pas</span></a>
+    <a href="#timer"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><span>Timer</span></a>
+  </nav>
+
+  <!-- Ark (dag / program) -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="icon-btn sheet-close" id="sheetClose" type="button" aria-label="Luk">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="sheet-content" id="sheetContent"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
